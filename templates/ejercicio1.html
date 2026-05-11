@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Formulario de Notas</h1>
+
+        <form method="POST">
+            <label>Nota 1:</label>
+            <input type="number" name="nota1" min="10" max="70" required>
+
+            <label>Nota 2:</label>
+            <input type="number" name="nota2" min="10" max="70" required>
+
+            <label>Nota 3:</label>
+            <input type="number" name="nota3" min="10" max="70" required>
+
+            <label>Asistencia (%):</label>
+            <input type="number" name="asistencia" min="0" max="100" required>
+
+            <button type="submit">Enviar</button>
+        </form>
+
+        {% if promedio is not none %}
+            <p>Promedio: {{ promedio }}</p>
+            <p>Estado: {{ estado }}</p>
+        {% endif %}
+
+        <a href="/">Volver al menú</a>
+    </div>
+</body>
+</html>
